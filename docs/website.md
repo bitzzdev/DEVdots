@@ -2,20 +2,17 @@
 
 The website lives in `website/` on the `devdotsweb` branch. It is a Next.js
 16 app styled to match the dotfiles: JetBrains Mono, the waybar palette from
-`waybar/style.css`, rofi-style menus, and a full-screen desktop simulation of
-the actual setup at `/desktop`.
+`waybar/style.css`, and a section-based, line-separated layout.
 
 ## What the site contains
 
 - `/` home with features and links.
-- `/desktop` dedicated full-screen desktop simulation: waybar, kitty
-  terminal, rofi launcher, theme selector, file manager, power menu, workspaces.
-  Drive it with the real keybinds: `SUPER+SPACE` launcher, `SUPER+SHIFT+T`
-  theme selector, `SUPER+T` terminal, `SUPER+E` files, `SUPER+F` fullscreen,
-  `SUPER+P` power, `SUPER+1` to `SUPER+0` workspaces, `ESC` closes overlays.
 - `/themes` the 9 seeded themes and their wallpapers.
 - `/keybinds` the full bind table transcribed from `hypr/keybinds.lua`.
 - `/install` Arch-only install instructions.
+
+The former `/desktop` virtual-desktop simulation has been removed; the real
+experience is the dotfiles themselves, installed on Arch.
 
 The site is private by default: every response carries
 `X-Robots-Tag: noindex, nofollow`, `app/robots.ts` disallows everything, and
@@ -34,20 +31,6 @@ The site reads `NEXT_PUBLIC_PUBLIC_MODE` from `website/src/lib/site.js`:
 Set it in Vercel Project Settings (or `.env` locally) when the project goes
 public. `Referrer-Policy: no-referrer` remains enabled in both modes by
 design.
-
-## Desktop simulation notes
-
-- Desktops and laptops are the intended experience because the keybinds need
-  a keyboard. On narrow or touch-only screens the sim shows a notice with a
-  "Preview anyway" option; it is never blocked.
-- The sim waybar mirrors `waybar/config.jsonc` (26px, same module sets) and
-  renders the same Nerd Font glyphs via a self-hosted JetBrainsMono Nerd Font
-  (`public/fonts/`, fetched from the nerd-fonts v3.2.1 release).
-- Windows have no decorations, matching the real Hyprland look; the thin top
-  edge is the drag handle.
-- Real wallpapers (the matugen seeds) are served through `next/image` with
-  `sizes="100vw"`, so browsers fetch a variant sized to the viewport instead
-  of the raw PNG. Placeholder themes use CSS gradients and fetch nothing.
 
 ## Org name as a variable
 

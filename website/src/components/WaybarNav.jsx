@@ -7,17 +7,14 @@ import ThemeSwitcher from './ThemeSwitcher';
 
 const LINKS = [
   { href: '/', label: 'home' },
-  { href: '/desktop', label: 'desktop' },
   { href: '/themes', label: 'themes' },
   { href: '/keybinds', label: 'keybinds' },
   { href: '/install', label: 'install' },
 ];
 
-// Waybar-style site navbar. Hidden on /desktop so the simulation owns the
-// whole screen, exactly like the real Hyprland session has no site chrome.
+// Waybar-style site navbar.
 export default function WaybarNav() {
   const pathname = usePathname();
-  if (pathname === '/desktop') return null;
   return (
     <nav className="waybar" aria-label="site">
       <div className="modules">

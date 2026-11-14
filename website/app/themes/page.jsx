@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { THEMES } from '../../src/lib/themes';
 import { IS_PUBLIC } from '../../src/lib/site';
 
@@ -23,7 +22,7 @@ export default function ThemesPage() {
       </section>
       <section className="grid">
         {THEMES.map((t) => (
-          <div className="card" key={t.name}>
+          <div className="card" key={t.name} id={t.name}>
             <div className="theme-card-banner">
               {t.swatches.map((c) => (
                 <span key={c} style={{ background: c }} />
@@ -38,9 +37,6 @@ export default function ThemesPage() {
                 </span>
               ))}
             </p>
-            <Link className="btn small" href={`/desktop?theme=${t.name}`}>
-              Open in desktop
-            </Link>
           </div>
         ))}
       </section>

@@ -64,6 +64,7 @@ export const KEYBIND_GROUPS = [
   },
 ];
 
-// The binds the desktop simulation implements on this site.
-export const SIM_KEYBINDS_NOTE =
-  'The desktop simulation implements SUPER + SPACE, SUPER + SHIFT + T, SUPER + T, SUPER + E, SUPER + F, SUPER + P and SUPER + 1 to 0. ESC closes overlays.';
+// The binds the site documents. Kept as a constant so pages and tests share
+// one source of truth.
+export const KEYBINDS_NOTE =
+  'Transcribed from hypr/keybinds.lua. On the real setup SUPER+SHIFT+T opens the theme selector and SUPER+SHIFT+W the wallpaper picker.';

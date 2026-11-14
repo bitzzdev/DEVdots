@@ -15,8 +15,8 @@ export default function HomePage() {
           <Link className="btn primary" href="/install">
             Install on Arch
           </Link>
-          <Link className="btn" href="/desktop">
-            Open the desktop
+          <Link className="btn" href="/themes">
+            Browse themes
           </Link>
         </div>
       </section>
@@ -52,15 +52,15 @@ export default function HomePage() {
       </section>
 
       <section>
-        <div className="section-title">/VIRTUAL_COMPUTER</div>
+        <div className="section-title">/THEMES</div>
         <p>
-          The <Link href="/desktop">desktop simulation</Link> is a full-screen waybar desktop with the
-          real keybinds: SUPER+SPACE launcher, SUPER+SHIFT+T theme selector, SUPER+E files, SUPER+P power,
-          SUPER+T terminal, SUPER+F fullscreen, SUPER+1 to 0 workspaces, ESC to close.
+          {THEMES.length} seeded themes, each a wallpaper directory under
+          ~/Pictures/Wallpapers. Pick one with <code>SUPER+SHIFT+T</code>; matugen
+          regenerates every color from the wallpaper.
         </p>
         <div className="theme-strip">
           {THEMES.map((t) => (
-            <Link key={t.name} className="theme-chip" href={`/desktop?theme=${t.name}`}>
+            <Link key={t.name} className="theme-chip" href={`/themes#${t.name}`}>
               {t.name}
             </Link>
           ))}

@@ -1,4 +1,4 @@
-import { KEYBIND_GROUPS, SIM_KEYBINDS_NOTE } from '../../src/lib/keybinds';
+import { KEYBIND_GROUPS, KEYBINDS_NOTE } from '../../src/lib/keybinds';
 import { IS_PUBLIC } from '../../src/lib/site';
 
 export const metadata = {
@@ -14,7 +14,7 @@ export default function KeybindsPage() {
       <section>
         <div className="section-title">/KEYBINDS</div>
         <p>Transcribed from <code>hypr/keybinds.lua</code>. SUPER is the Super key.</p>
-        <p className="dim">{SIM_KEYBINDS_NOTE}</p>
+        <p className="dim">{KEYBINDS_NOTE}</p>
       </section>
       {KEYBIND_GROUPS.map((group) => (
         <section key={group.title}>
