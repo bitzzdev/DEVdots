@@ -8,6 +8,7 @@ import ThemeSwitcher from './ThemeSwitcher';
 const LINKS = [
   { href: '/', label: 'home' },
   { href: '/themes', label: 'themes' },
+  { href: '/docs', label: 'docs' },
   { href: '/keybinds', label: 'keybinds' },
   { href: '/install', label: 'install' },
 ];

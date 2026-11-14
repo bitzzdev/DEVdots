@@ -3,6 +3,11 @@
 ## [Unreleased]
 
 ### Added
+- Docs page (`/docs`) that generates its list from the repo's `docs/` directory
+  at build time and links every entry to the file on GitLab, so documentation
+  is managed in one place only.
+- Terms and License pages written for the project's MIT license; the license
+  page carries the exact notice text from the repo LICENSE file.
 - Responsive design across every page: single-column grids, stacked tables and
   full-width buttons on small screens; the layout holds from phones to wide
   monitors.
@@ -24,6 +29,10 @@
   dotfiles instead of simulating them; theme chips link to `/themes`.
 
 ### Changed
+- The footer now reads "under development, releasing soon" with links to Docs,
+  Terms, License and GitLab, replacing the private-repo note.
+- Link hover no longer strikes text through; links highlight like the
+  bitz.is-a.dev layout instead.
 - The site navbar no longer shows time, network, volume or battery modules.
 - The site navbar drops the desktop link and no longer special-cases any
   route: it renders on every page.

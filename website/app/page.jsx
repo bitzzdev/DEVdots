@@ -83,6 +83,10 @@ export default function HomePage() {
             <p style={{ marginTop: '12px' }}>Full bind table transcribed from hypr/keybinds.lua.</p>
           </div>
           <div>
+            <h3><Link href="/docs">Docs</Link></h3>
+            <p style={{ marginTop: '12px' }}>All documentation, kept in the repo and linked on GitLab.</p>
+          </div>
+          <div>
             <h3><a href={REPO_URL}>GitLab repo</a></h3>
             <p style={{ marginTop: '12px' }}>Source of truth: configs, scripts, tests, CI.</p>
           </div>

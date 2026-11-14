@@ -55,8 +55,6 @@ a {
 
 a:hover {
   background: var(--hover-primary);
-  text-decoration: line-through;
-  text-decoration-thickness: 2px;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -263,6 +261,35 @@ table.kb td.bind {
   border-color: var(--primary);
 }
 
+/* Docs and legal list pages. */
+.docs-list,
+.license-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.docs-list li,
+.license-list li {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.docs-list li:last-child,
+.license-list li:last-child {
+  border-bottom: none;
+}
+
+.docs-list .hint {
+  color: var(--on-surface-variant);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
 /* Note/placeholder for unimplemented features */
 .dim {
   color: var(--on-surface-variant);
@@ -361,6 +388,13 @@ footer.site {
   text-align: center;
   font-size: 12px;
   color: var(--on-surface-variant);
+}
+
+footer.site .footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 8px;
 }
 
 /* Responsive breakpoints */

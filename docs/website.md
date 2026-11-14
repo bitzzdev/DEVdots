@@ -8,6 +8,13 @@ The website lives in `website/` on the `devdotsweb` branch. It is a Next.js
 
 - `/` home with features and links.
 - `/themes` the 9 seeded themes and their wallpapers.
+- `/docs` a build-time generated index of every `docs/*.md` file, each linking
+  to the file on GitLab. The site never copies doc content: docs are edited in
+  the repo only, and the page list follows the directory automatically.
+- `/terms` plain-language terms for the project (the binding text is the repo
+  LICENSE file, MIT).
+- `/license` the MIT license summary with the exact notice text every
+  redistribution must carry, verified against the repo LICENSE file.
 - `/keybinds` the full bind table transcribed from `hypr/keybinds.lua`.
 - `/install` Arch-only install instructions.
 
