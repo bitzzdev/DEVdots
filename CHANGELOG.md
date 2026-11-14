@@ -23,6 +23,12 @@
 - Section-based redesign of the site: terminal-style section headers
   (`/WHAT_IS_IN_THE_REPO`, `/START_HERE` and friends), line-separated
   sections, and terminal command blocks.
+- Home page rebuilt in the product-landing order of opencode.ai, with the
+  site's own text: hero, link cards, what-is section, get-started commands,
+  repo stats and a final start-here row.
+- Site frame rebuilt like opencode.ai: a fixed numbered sidebar ([01] Themes
+  through [06] License plus GitLab) on wide screens, and a top bar with a
+  full-width menu sheet on phones. The waybar-style navbar is gone.
 - Public release flip: set `NEXT_PUBLIC_PUBLIC_MODE=true` in Vercel and the
   site allows indexing (headers, `app/robots.ts` and metadata all flip).
   Going public needs no other code change.
@@ -41,8 +47,7 @@
   README badge reflect the new license.
 - The footer now reads "under development, releasing soon" with links to Docs,
   Terms, License and GitLab, replacing the private-repo note.
-- Link hover no longer strikes text through; links highlight like the
-  bitz.is-a.dev layout instead.
+- Link hover no longer strikes text through; links highlight on hover.
 - The site navbar no longer shows time, network, volume or battery modules.
 - The site navbar drops the desktop link and no longer special-cases any
   route: it renders on every page.
