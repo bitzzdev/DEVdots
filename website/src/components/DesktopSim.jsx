@@ -366,10 +366,10 @@ export default function DesktopSim() {
               aria-label="launcher"
             />
             {launcherApps.map((app) => (
-              <div key={app.name} className="opt" onClick={() => runApp(app)}>
+              <button type="button" key={app.name} className="opt" onClick={() => runApp(app)}>
                 <span>{app.name}</span>
                 <span className="hint">{app.hint}</span>
-              </div>
+              </button>
             ))}
           </div>
         </div>
@@ -382,18 +382,19 @@ export default function DesktopSim() {
             <input readOnly value="theme-selector.sh · pick a theme" aria-label="theme selector" />
             <div className="rofi-grid">
               {THEMES.map((t) => (
-                <div
+                <button
+                  type="button"
                   key={t.name}
                   className={'opt' + (t.name === themeName ? ' selected' : '')}
                   onClick={() => applyTheme(t.name)}
                 >
-                  <span className="swatch">
+                  <span className="swatch" aria-hidden="true">
                     {t.swatches.map((c) => (
                       <span key={c} style={{ background: c }} />
                     ))}
                   </span>
                   {t.name}
-                </div>
+                </button>
               ))}
             </div>
           </div>
@@ -406,10 +407,10 @@ export default function DesktopSim() {
           <div className="rofi" onClick={(e) => e.stopPropagation()}>
             <input readOnly value="~/Pictures/Wallpapers" aria-label="files" />
             {THEMES.map((t) => (
-              <div key={t.name} className="opt" onClick={() => applyTheme(t.name)}>
+              <button type="button" key={t.name} className="opt" onClick={() => applyTheme(t.name)}>
                 <span>{t.name}/</span>
                 <span className="hint">{t.wallpapers.length} files</span>
-              </div>
+              </button>
             ))}
           </div>
         </div>
@@ -421,9 +422,9 @@ export default function DesktopSim() {
           <div className="rofi" onClick={(e) => e.stopPropagation()}>
             <input readOnly value="system-power.sh" aria-label="power" />
             {['Suspend', 'Reboot', 'Shutdown', 'Logout'].map((a) => (
-              <div key={a} className="opt" onClick={() => { closeOverlays(); say(`${a.toLowerCase()}: simulated`); }}>
+              <button type="button" key={a} className="opt" onClick={() => { closeOverlays(); say(`${a.toLowerCase()}: simulated`); }}>
                 <span>{a}</span>
-              </div>
+              </button>
             ))}
           </div>
         </div>

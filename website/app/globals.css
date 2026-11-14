@@ -258,6 +258,23 @@ pre {
   color: var(--primary);
 }
 
+button.opt {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.rofi .opt:focus-visible,
+.btn:focus-visible,
+a:focus-visible,
+.term-input input:focus-visible,
+.win-input input:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
 .rofi .opt .hint {
   opacity: 0.6;
   font-size: 11px;

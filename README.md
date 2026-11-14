@@ -212,6 +212,7 @@ When updated, any running instance is automatically refreshed with a desktop not
 - `XDG_DATA_HOME`: user data directory (defaults to `~/.local/share`)
 - `XDG_RUNTIME_DIR`: runtime socket directory (defaults to `/run/user/<UID>` or `/tmp`)
 - `WALLPAPER_DIR`: directory containing wallpapers and themes (defaults to `~/Pictures/Wallpapers`)
+- `NEXT_PUBLIC_ORG_NAME`: org name shown by the website (default `DEV`; see `docs/website.md`)
 
 ## Supported Distros
 
