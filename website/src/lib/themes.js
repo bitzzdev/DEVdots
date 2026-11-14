@@ -3,20 +3,20 @@
 // Accents are approximations used only for CSS swatches and gradients.
 export const THEMES = [
   {
-    name: 'matugen',
-    description: 'Default. Colors generated from your wallpaper by matugen.',
-    accent: '#fcb974',
-    swatches: ['#fcb974', '#bfcc9b', '#e1c1a3'],
-    wallpapers: ['leaves25.png', 'leaves11-dark.png', 'leaves-dark.png'],
-    real: true,
-  },
-  {
     name: 'monokai',
     description: 'Classic monokai. Dusk, ember and pulse variants.',
     accent: '#a6e22e',
     swatches: ['#a6e22e', '#f92672', '#66d9ef'],
     wallpapers: ['monokai-dusk.png', 'monokai-ember.png', 'monokai-pulse.png'],
     real: false,
+  },
+  {
+    name: 'matugen',
+    description: 'Color generated from your wallpaper by matugen.',
+    accent: '#fcb974',
+    swatches: ['#fcb974', '#bfcc9b', '#e1c1a3'],
+    wallpapers: ['leaves25.png', 'leaves11-dark.png', 'leaves-dark.png'],
+    real: true,
   },
   {
     name: 'monokai-pro',
@@ -76,5 +76,5 @@ export const THEMES = [
   },
 ];
 
-export const DEFAULT_THEME = THEMES[0].name;
+export const DEFAULT_THEME = THEMES.find((t) => t.name === 'monokai').name;
 export const getTheme = (name) => THEMES.find((t) => t.name === name) || THEMES[0];

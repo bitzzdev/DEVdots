@@ -11,13 +11,13 @@ export const metadata = {
 export default function ThemesPage() {
   return (
     <div className="container">
-      <section className="section">
-        <h2>Themes</h2>
+      <section>
+        <div className="section-title">/THEMES</div>
         <p>
           Every theme is a directory under <code>~/Pictures/Wallpapers/&lt;theme&gt;</code> with 3
           wallpapers. SUPER+SHIFT+T picks the theme, then the wallpaper; the existing
           <code> wallpaper-select.sh</code> matugen path applies it. The default theme is{' '}
-          <code>matugen</code>. Final artwork is pending; previews below are placeholders.
+          <code>monokai</code>. Final artwork is pending; previews below are placeholders.
         </p>
       </section>
       <section className="grid">

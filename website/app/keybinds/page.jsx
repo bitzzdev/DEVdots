@@ -10,14 +10,14 @@ export const metadata = {
 export default function KeybindsPage() {
   return (
     <div className="container">
-      <section className="section">
-        <h2>Keybinds</h2>
+      <section>
+        <div className="section-title">/KEYBINDS</div>
         <p>Transcribed from <code>hypr/keybinds.lua</code>. SUPER is the Super key.</p>
         <p className="dim">{SIM_KEYBINDS_NOTE}</p>
       </section>
       {KEYBIND_GROUPS.map((group) => (
-        <section className="section" key={group.title}>
-          <h2>{group.title}</h2>
+        <section key={group.title}>
+          <h2 className="section-title">{group.title}</h2>
           <table className="kb">
             <thead>
               <tr>

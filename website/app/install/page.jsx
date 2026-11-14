@@ -10,10 +10,10 @@ export const metadata = {
 export default function InstallPage() {
   return (
     <div className="container">
-      <section className="section">
-        <h2>Install</h2>
+      <section>
+        <div className="section-title">/INSTALL</div>
         <div className="notice">
-          The automated installer supports {SUPPORTED_DISTRO} only. It gates on{' '}
+          The automated installer supports {SUPPORTED_DISTRO} only. It gates on
           <code>/etc/os-release</code>. On anything else, use the configs manually.
         </div>
         <pre className="block">{`git clone ${REPO_URL}
@@ -25,8 +25,8 @@ cd devdots
           <code>~/Pictures/Wallpapers/</code> with 3 wallpapers for each of the 9 themes.
         </p>
       </section>
-      <section className="section">
-        <h2>After install</h2>
+      <section>
+        <h2 className="section-title">/AFTER_INSTALL</h2>
         <table className="kb">
           <tbody>
             <tr>
@@ -48,8 +48,8 @@ cd devdots
           </tbody>
         </table>
       </section>
-      <section className="section">
-        <h2>About this site</h2>
+      <section>
+        <h2 className="section-title">/ABOUT_THIS_SITE</h2>
         <p>
           This website is part of the {ORG_NAME}dots repo on the <code>devdotsweb</code> branch.
           Its Vercel build runs the dotfiles test suite (tests/run-tests.sh) before building, so a

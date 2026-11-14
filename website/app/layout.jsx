@@ -2,6 +2,7 @@ import { JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import WaybarNav from '../src/components/WaybarNav';
 import SiteFooter from '../src/components/SiteFooter';
+import ThemeProvider from '../src/lib/theme-context';
 
 const jetbrains = JetBrains_Mono({
   subsets: ['latin'],
@@ -19,9 +20,11 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={jetbrains.variable}>
       <body>
-        <WaybarNav />
-        <main>{children}</main>
-        <SiteFooter />
+        <ThemeProvider>
+          <WaybarNav />
+          <main>{children}</main>
+          <SiteFooter />
+        </ThemeProvider>
       </body>
     </html>
   );

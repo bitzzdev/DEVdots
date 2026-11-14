@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ORG_NAME, SITE_NAME } from '../lib/site';
+import ThemeSwitcher from './ThemeSwitcher';
 
 const LINKS = [
   { href: '/', label: 'home' },
@@ -47,6 +48,7 @@ export default function WaybarNav() {
         <span className="mod">net</span>
         <span className="mod">vol 60%</span>
         <span className="mod">bat 84%</span>
+        <ThemeSwitcher />
       </div>
     </nav>
   );

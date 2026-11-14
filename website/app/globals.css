@@ -1,5 +1,4 @@
-/* DEVdots website. Design tokens copied from waybar/style.css so the site
-   renders in the same palette as the actual dotfiles. */
+/* DEVdots website. Terminal-based section design copied from bitz.is-a.dev. */
 
 :root {
   --background: #19120c;
@@ -12,15 +11,15 @@
   --on-surface: #eee0d5;
   --on-surface-variant: #d5c3b5;
   --inverse-surface: #eee0d5;
-  --primary: #fcb974;
-  --primary-fixed: #ffdcbd;
-  --on-primary: #492900;
-  --secondary: #e1c1a3;
-  --on-secondary: #402c18;
-  --secondary-container: #59422c;
-  --on-secondary-container: #feddbe;
-  --tertiary: #bfcc9b;
-  --on-tertiary: #2a3410;
+  --primary: #a6e22e;
+  --primary-fixed: #c2f658;
+  --on-primary: #1a3d1c;
+  --secondary: #66d9ef;
+  --on-secondary: #1b4a5f;
+  --secondary-container: #2a6a80;
+  --on-secondary-container: #d7fbff;
+  --tertiary: #f92672;
+  --on-tertiary: #8f1235;
   --error: #ffb4ab;
   --on-error: #690005;
   --outline: #9d8e81;
@@ -55,82 +54,221 @@ a {
 
 a:hover {
   background: var(--hover-primary);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
 }
 
-h1,
-h2,
-h3 {
-  margin: 0 0 12px;
+h1, h2, h3, h4, h5, h6 {
+  margin: 0 0 8px;
   color: var(--primary);
   letter-spacing: -0.5px;
 }
 
-code,
-pre {
+h1 {
+  font-size: 48px;
+}
+
+h2 {
+  font-size: 24px;
+}
+
+h3 {
+  font-size: 16px;
+}
+
+code, pre {
   font-family: var(--font-mono);
 }
 
+/* Terminal-like text block */
+.terminal-block {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--on-surface);
+}
+
+.terminal-block .command {
+  color: var(--primary);
+}
+
+.terminal-block .output {
+  color: var(--on-surface-variant);
+  white-space: pre-wrap;
+}
+
+/* Section-based line-separated design like bitz.is-a.dev */
+section {
+  padding: 32px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+section:last-child {
+  border-bottom: none;
+}
+
+/* Container constraints */
 .container {
-  max-width: 960px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 24px 16px 72px;
+  padding: 0 16px 48px;
 }
 
 .hero {
-  padding: 96px 16px 48px;
+  padding: 48px 16px 64px;
   text-align: center;
-}
-
-.hero h1 {
-  font-size: 56px;
-  margin-bottom: 8px;
 }
 
 .hero .tagline {
   color: var(--on-surface-variant);
-  margin-bottom: 24px;
+  margin-top: 16px;
+  font-size: 16px;
 }
 
-.hero .actions {
-  display: flex;
-  gap: 12px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-.section {
-  margin: 48px 0;
-}
-
-.section h2 {
-  font-size: 20px;
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 8px;
-}
-
+/* Response grids */
 .grid {
   display: grid;
-  gap: 16px;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  margin-top: 16px;
 }
 
-.card {
+.grid > div {
   border: 1px solid var(--border);
-  background: var(--surface-container-low);
+  background: var(--surface-container);
   padding: 16px;
 }
 
-.card h3 {
-  margin: 0 0 8px;
+.grid > div:nth-child(even) {
+  background: var(--surface-container-high);
+}
+
+.grid > div h3 {
   font-size: 14px;
+  margin-top: 0;
 }
 
-.card p {
-  margin: 0;
+.grid > div p {
+  margin: 8px 0 0;
+  font-size: 13px;
   color: var(--on-surface-variant);
+  line-height: 1.5;
 }
 
-/* Waybar-style chrome: navbar, modules, buttons. Mirrors waybar/style.css. */
+/* Buttons with terminal styling */
+.btn {
+  display: inline-block;
+  border: 1px solid var(--outline);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font: inherit;
+  font-weight: bold;
+  padding: 10px 20px;
+  cursor: pointer;
+  margin: 2px;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: var(--hover-primary);
+  color: var(--primary);
+}
+
+.btn.primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+
+.btn.primary:hover {
+  background: var(--primary-fixed);
+  color: var(--on-primary);
+}
+
+/* Notice box */
+.notice {
+  border: 1px solid var(--outline);
+  border-left: 2px solid var(--error);
+  background: var(--surface-container-low);
+  padding: 12px 16px;
+  margin: 16px 0;
+  font-size: 13px;
+}
+
+/* Pre blocks like code blocks */
+pre.block {
+  background: var(--surface-container);
+  border: 1px solid var(--border);
+  padding: 12px 16px;
+  overflow-x: auto;
+  font-size: 13px;
+  margin: 16px 0;
+}
+
+/* Table styles for data tables */
+table.kb {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin: 12px 0;
+}
+
+table.kb td,
+table.kb th {
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  text-align: left;
+}
+
+table.kb th {
+  background: var(--surface-container-high);
+  color: var(--primary);
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+table.kb td.bind {
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+/* Section titles */
+.section-title {
+  font-size: 16px;
+  color: var(--primary);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+/* Theme chips */
+.theme-strip {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  justify-content: center;
+}
+
+.theme-chip {
+  border: 1px solid var(--border);
+  background: var(--surface-container-low);
+  padding: 6px 16px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.theme-chip:hover {
+  border-color: var(--primary);
+}
+
+/* Note/placeholder for unimplemented features */
+.dim {
+  color: var(--on-surface-variant);
+  font-size: 12px;
+}
+
+/* Waybar-style navbar */
 .waybar {
   position: sticky;
   top: 0;
@@ -139,7 +277,7 @@ pre {
   align-items: center;
   justify-content: space-between;
   height: 34px;
-  padding: 0 8px;
+  padding: 0 12px;
   background: color-mix(in srgb, var(--background) 85%, transparent);
   border-bottom: 1px solid var(--border);
   font-size: 12px;
@@ -173,142 +311,50 @@ pre {
   letter-spacing: 2px;
 }
 
-.btn {
-  display: inline-block;
-  border: 1px solid var(--outline);
-  background: var(--surface-container-high);
-  color: var(--on-surface);
-  font: inherit;
-  font-weight: bold;
-  padding: 10px 18px;
-  cursor: pointer;
-}
-
-.btn:hover {
-  background: var(--hover-primary);
-  color: var(--primary);
-}
-
-.btn.primary {
-  background: var(--primary);
-  color: var(--on-primary);
-  border-color: var(--primary);
-}
-
-.btn.primary:hover {
-  background: var(--primary-fixed);
-  color: var(--on-primary);
-}
-
-.btn.danger:hover {
-  background: color-mix(in srgb, var(--error) 20%, transparent);
-  color: var(--error);
-}
-
-.btn.small {
-  padding: 4px 10px;
-  font-size: 12px;
-}
-
-/* Rofi-style menus. */
-.overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.55);
+/* Theme switcher */
+.theme-switcher {
+  position: relative;
   display: flex;
-  justify-content: center;
-  padding-top: 12vh;
-  z-index: 100;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
 }
 
-.rofi {
-  width: min(560px, 90vw);
-  background: var(--surface-container-low);
-  border: 1px solid var(--outline);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
-}
-
-.rofi input {
-  width: 100%;
+.theme-switcher select {
   background: var(--surface-container);
   color: var(--on-surface);
-  border: none;
-  border-bottom: 1px solid var(--outline);
-  padding: 10px 12px;
+  border: 1px solid var(--outline);
+  padding: 4px 8px;
+  border-radius: 0;
   font: inherit;
-}
-
-.rofi input:focus {
+  font-size: 12px;
+  cursor: pointer;
   outline: none;
-  background: var(--surface-container-high);
 }
 
-.rofi .opt {
-  padding: 8px 12px;
-  color: var(--on-surface-variant);
-  cursor: pointer;
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.rofi .opt.selected,
-.rofi .opt:hover {
-  background: var(--hover-primary);
-  color: var(--primary);
-}
-
-button.opt {
-  width: 100%;
-  text-align: left;
-  font: inherit;
-  color: inherit;
-  cursor: pointer;
-}
-
-.rofi .opt:focus-visible,
-.btn:focus-visible,
-a:focus-visible,
-.term-input input:focus-visible,
-.win-input input:focus-visible {
+.theme-switcher select:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
-.rofi .opt .hint {
-  opacity: 0.6;
-  font-size: 11px;
+.theme-switcher select:hover {
+  background: var(--surface-container-high);
+  color: var(--primary);
 }
 
-.rofi-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  padding: 12px;
-}
-
-.rofi-grid .opt {
-  padding: 12px 8px;
-  text-align: center;
-  border: 1px solid var(--border);
-  background: var(--surface-container);
-}
-
-.rofi-grid .opt.selected {
-  border-color: var(--primary);
-}
-
-.rofi-grid .swatch {
-  height: 32px;
-  margin-bottom: 8px;
+.theme-switcher .theme-preview {
   display: flex;
+  gap: 2px;
+  height: 16px;
 }
 
-.rofi-grid .swatch span {
-  flex: 1;
+.theme-switcher .theme-preview span {
+  width: 12px;
+  height: 100%;
+  border-radius: 0;
 }
 
-/* Desktop simulation. */
+/* Desktop simulation */
 .desktop {
   position: relative;
   height: calc(100dvh - 34px);
@@ -390,6 +436,120 @@ a:focus-visible,
   font: inherit;
 }
 
+/* Toast notifications */
+.toast {
+  position: fixed;
+  right: 16px;
+  bottom: 40px;
+  z-index: 120;
+  background: var(--surface-container-high);
+  border: 1px solid var(--outline);
+  border-left: 2px solid var(--primary);
+  padding: 8px 12px;
+  font-size: 12px;
+  max-width: 320px;
+}
+
+.toast.error {
+  border-left-color: var(--error);
+  color: var(--error);
+}
+
+/* Overlay menus */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  justify-content: center;
+  padding-top: 12vh;
+  z-index: 100;
+}
+
+.rofi {
+  width: min(560px, 90vw);
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.rofi input {
+  width: 100%;
+  background: var(--surface-container);
+  color: var(--on-surface);
+  border: none;
+  border-bottom: 1px solid var(--outline);
+  padding: 10px 12px;
+  font: inherit;
+}
+
+.rofi input:focus {
+  outline: none;
+  background: var(--surface-container-high);
+}
+
+.rofi .opt {
+  padding: 8px 12px;
+  color: var(--on-surface-variant);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rofi .opt.selected,
+.rofi .opt:hover {
+  background: var(--hover-primary);
+  color: var(--primary);
+}
+
+button.opt {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.rofi input.hint {
+  opacity: 0.6;
+  font-size: 11px;
+}
+
+.rofi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 12px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.rofi-grid .opt {
+  padding: 12px 8px;
+  text-align: center;
+  border: 1px solid var(--border);
+  background: var(--surface-container);
+}
+
+.rofi-grid .opt.selected {
+  border-color: var(--primary);
+}
+
+.rofi-grid .swatch {
+  height: 32px;
+  margin-bottom: 8px;
+  display: flex;
+}
+
+.rofi-grid .swatch span {
+  flex: 1;
+}
+
+/* Hint bar */
 .hintbar {
   position: fixed;
   bottom: 0;
@@ -411,63 +571,7 @@ a:focus-visible,
   color: var(--primary);
 }
 
-.toast {
-  position: fixed;
-  right: 16px;
-  bottom: 40px;
-  z-index: 120;
-  background: var(--surface-container-high);
-  border: 1px solid var(--outline);
-  border-left: 2px solid var(--primary);
-  padding: 8px 12px;
-  font-size: 12px;
-  max-width: 320px;
-}
-
-.toast.error {
-  border-left-color: var(--error);
-  color: var(--error);
-}
-
-table.kb {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
-}
-
-table.kb td,
-table.kb th {
-  border: 1px solid var(--border);
-  padding: 6px 10px;
-  text-align: left;
-}
-
-table.kb th {
-  background: var(--surface-container-high);
-  color: var(--primary);
-}
-
-table.kb td.bind {
-  color: var(--primary);
-  white-space: nowrap;
-}
-
-.notice {
-  border: 1px solid var(--outline);
-  border-left: 2px solid var(--error);
-  background: var(--surface-container-low);
-  padding: 12px 16px;
-  margin: 16px 0;
-}
-
-pre.block {
-  background: var(--surface-container);
-  border: 1px solid var(--border);
-  padding: 12px 16px;
-  overflow-x: auto;
-  font-size: 13px;
-}
-
+/* Footer */
 footer.site {
   border-top: 1px solid var(--border);
   padding: 16px;
@@ -476,30 +580,140 @@ footer.site {
   color: var(--on-surface-variant);
 }
 
-.theme-strip {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
+/* Responsive breakpoints */
+@media (max-width: 768px) {
+  html,
+  body {
+    font-size: 13px;
+  }
 
-.theme-chip {
-  border: 1px solid var(--border);
-  background: var(--surface-container-low);
-  padding: 6px 12px;
-  font-size: 12px;
-  cursor: pointer;
-}
+  .container {
+    padding: 0 12px 36px;
+  }
 
-.theme-chip:hover {
-  border-color: var(--primary);
-}
+  h1 {
+    font-size: 32px;
+  }
 
-.theme-card-banner {
-  height: 64px;
-  display: flex;
-  margin-bottom: 12px;
-}
+  .hero {
+    padding: 36px 12px 48px;
+  }
 
-.theme-card-banner span {
-  flex: 1;
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  section {
+    padding: 24px 12px;
+  }
+
+  .section-title {
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+
+  .terminal-block {
+    font-size: 13px;
+  }
+
+  .btn {
+    width: 100%;
+    text-align: center;
+    margin: 8px 0 0 0;
+  }
+
+  .btn.primary {
+    width: 100%;
+  }
+
+  .theme-strip {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .theme-chip {
+    text-align: center;
+    width: 100%;
+  }
+
+  table.kb {
+    font-size: 11px;
+  }
+
+  table.kb td,
+  table.kb th {
+    padding: 4px 8px;
+    font-size: 11px;
+    display: block;
+    width: 100%;
+  }
+
+  table.kb th {
+    background: none;
+    padding-bottom: 0;
+    margin-bottom: 4px;
+  }
+
+  .notice {
+    font-size: 12px;
+    padding: 10px 12px;
+  }
+
+  pre.block {
+    font-size: 12px;
+    padding: 10px 12px;
+  }
+
+  pre.block code {
+    font-size: 11px;
+  }
+
+  footer.site {
+    padding: 12px 8px;
+    font-size: 11px;
+  }
+
+  .rofi {
+    width: min(90vw, 95vw);
+    margin: 0 auto;
+  }
+
+  .rofi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .desktop {
+    height: calc(100dvh - 28px);
+  }
+
+  .win {
+    width: min(90vw, 480px) !important;
+  }
+
+  .toast {
+    right: 12px;
+    left: 12px;
+    bottom: 36px;
+    max-width: none;
+  }
+
+  .hintbar {
+    gap: 8px;
+    padding: 4px 8px;
+    font-size: 10px;
+  }
+
+  .hintbar span {
+    flex: 0 1 auto;
+  }
+
+  .theme-switcher select {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+
+  .theme-switcher {
+    padding: 2px 6px;
+  }
 }
