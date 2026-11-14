@@ -29,6 +29,12 @@
   dotfiles instead of simulating them; theme chips link to `/themes`.
 
 ### Changed
+- License switched from MIT to the DEVdots Custom License: private use and
+  modification are free; public sharing must credit the project, link to the
+  original repository and keep the license notice; commercial use is
+  prohibited without prior written permission and the agreed fee (one-time
+  or periodic, as set by the developer). The license and terms pages and the
+  README badge reflect the new license.
 - The footer now reads "under development, releasing soon" with links to Docs,
   Terms, License and GitLab, replacing the private-repo note.
 - Link hover no longer strikes text through; links highlight like the

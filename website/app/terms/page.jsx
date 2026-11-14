@@ -2,11 +2,12 @@ import { IS_PUBLIC, ORG_NAME, REPO_URL, SUPPORTED_DISTRO } from '../../src/lib/s
 
 export const metadata = {
   title: 'Terms · DEVdots',
-  description: 'Terms of use for DEVdots, an MIT-licensed Arch Linux dotfiles project.',
+  description:
+    'Terms of use for DEVdots: private use is free, public sharing needs credit, commercial use needs permission and an agreed fee.',
   robots: IS_PUBLIC ? { index: true, follow: true } : { index: false, follow: false },
 };
 
-// Plain-language terms for an MIT-licensed developer tool. The binding legal
+// Plain-language terms for the DEVdots Custom License. The binding legal
 // text is the LICENSE file in the repository; this page summarizes it and
 // points there. Nothing here overrides the license.
 export default function TermsPage() {
@@ -34,10 +35,11 @@ export default function TermsPage() {
       <section>
         <div className="section-title">/LICENSE</div>
         <p>
-          The project is released under the MIT License. You may use, copy, modify, merge,
-          publish, distribute, sublicense and sell copies, subject to the license conditions.
-          The copyright notice and permission notice must be included in all copies or
-          substantial parts of the software.
+          The project is released under the <a href="/license">DEVdots Custom License</a>.
+          Private use and modification are free. Public sharing, modified or unmodified, must
+          credit the DEVdots project and bitzzdev, link to the original repository, and keep
+          the license notice intact. Commercial use is prohibited without prior written
+          permission and the agreed fee, one-time or periodic as set by the developer.
         </p>
       </section>
 
@@ -60,9 +62,10 @@ export default function TermsPage() {
       <section>
         <div className="section-title">/ACCEPTABLE_USE</div>
         <p>
-          Fork it, remix it, rebrand it for your own setup, ship it inside your own projects.
-          Do not present it as an official product of anyone other than its authors, and keep
-          the license notice when you redistribute. There are no other restrictions.
+          Run it on your machines, fork it privately, remix and rebrand it for your own setup.
+          If you publish your version publicly, credit the project, link back here, and keep
+          the license notice. Selling the Software or shipping it inside a paid product needs
+          written permission and the agreed fee. There are no other restrictions.
         </p>
       </section>
 

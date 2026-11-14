@@ -18,7 +18,9 @@ before touching the tree.
 - Source baseline: `bitzzdev/bitzdots`, branch `matugenExtended` @
   `e17f088eebec15e4125734028040ad3c24786be6` (copied verbatim into this repo,
   then merged into `dev`).
-- License: MIT, copyright 2026 bitzzdev.
+- License: DEVdots Custom License, copyright 2026 bitzzdev. Private use and
+  modification free; public sharing requires credit; commercial use requires
+  written permission and the agreed fee (one-time or periodic).
 
 ## What this tree is
 

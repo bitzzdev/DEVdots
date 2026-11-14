@@ -17,7 +17,7 @@
   <p>
     <img src="https://img.shields.io/badge/hyprland-latest-blue?style=flat-square" alt="Hyprland">
     <img src="https://img.shields.io/badge/arch-supported-1793D1?style=flat-square&logo=archlinux" alt="Arch Linux">
-    <img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="License">
+    <img src="https://img.shields.io/badge/license-custom-green?style=flat-square" alt="License">
   </p>
 
   <p>
@@ -228,4 +228,6 @@ Arch Linux and Arch-based distributions. Everything else, including Fedora, Debi
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+DEVdots Custom License. See [LICENSE](LICENSE). Private use and modification
+are free; public sharing must credit the project; commercial use needs
+written permission and the agreed fee.

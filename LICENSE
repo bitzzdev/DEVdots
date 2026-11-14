@@ -1,21 +1,54 @@
-MIT License
+DEVdots Custom License
+Copyright (c) 2026 bitzzdev (Dev Borah). All rights reserved.
 
-Copyright (c) 2026 bitzzdev
+1. Definitions
+   "Software" means this repository and every file it contains, including
+   configuration files, scripts, the installer, the devdots CLI, tests and
+   website code.
+   "Commercial Use" means any use of the Software intended for or directed
+   toward commercial advantage or private monetary compensation, including
+   but not limited to selling, sublicensing, or bundling the Software, in
+   whole or in part, into a paid product or service.
+   "Publicly" means made visible to anyone other than you: public
+   repositories, distributions, packages, posts or published forks.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+2. Private use and modification
+   You may use, run, copy, and modify the Software privately: on your own
+   machine or machines, in repositories and deployments that are not visible
+   to the public. No permission and no fee are required for private use.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+3. Public modification and sharing
+   You may publish or share the Software, modified or unmodified, publicly
+   only if you do all of the following:
+   a. give clear credit to the DEVdots project and its developer bitzzdev;
+   b. link to the original repository at https://gitlab.com/bitzzdev/devdots;
+   c. keep this license notice and the copyright notice intact; and
+   d. state the significant changes you made, if any.
+   Public sharing without visible credit is not permitted.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+4. Commercial use
+   Commercial Use is prohibited by default. It is permitted only with prior
+   written permission from the DEVdots developer (bitzzdev) and after the
+   agreed fee is paid. The fee may be one-time or periodic, as set by the
+   developer and agreed with you in writing. Permission may carry additional
+   conditions, agreed individually.
+
+5. Third-party components
+   Third-party components keep their own licenses; see CREDITS.md. This
+   license covers only the original content of this repository.
+
+6. No warranty
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. THE AUTHORS ARE NOT
+   OBLIGATED TO PROVID MAINTENANCE, SUPPORT, UPDATES, OR NEW VERSIONS.
+
+7. Limitation of liability
+   IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY
+   CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT
+   OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR
+   THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+8. Contact
+   Permission requests, commercial licensing and questions:
+   https://gitlab.com/bitzzdev
