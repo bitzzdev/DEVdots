@@ -16,3 +16,10 @@ my-session.md
 website/node_modules/
 website/.next/
 .vercel/
+
+# Vercel local link and env (tokens)
+.env.local
+.vercel/
+website/.env.local
+website/.vercel/
+.vercel
