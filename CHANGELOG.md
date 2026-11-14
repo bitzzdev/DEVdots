@@ -3,11 +3,15 @@
 ## [Unreleased]
 
 ### Added
-- Docs page (`/docs`) that generates its list from the repo's `docs/` directory
-  at build time and links every entry to the file on GitLab, so documentation
-  is managed in one place only.
-- Terms and License pages written for the project's MIT license; the license
-  page carries the exact notice text from the repo LICENSE file.
+- Documentation rendered on the site: `/docs` lists every `docs/*.md` file and
+  each one opens at `/docs/<name>` with the markdown rendered from the repo
+  file. Content is fetched at build time from the GitLab repository API using
+  a `GITLAB_PAT` (server-only env var, set in Vercel); without a token builds
+  fall back to the local `docs/` tree. Docs stay managed in the repo only,
+  and each rendered page links to its source file on GitLab.
+- Terms and License pages written for the DEVdots Custom License: private use
+  and modification free, public sharing requires credit, commercial use
+  requires written permission and the agreed fee.
 - Responsive design across every page: single-column grids, stacked tables and
   full-width buttons on small screens; the layout holds from phones to wide
   monitors.

@@ -1,66 +1,52 @@
-import fs from 'node:fs';
-import path from 'node:path';
-import { DOCS_BASE_URL, IS_PUBLIC, REPO_URL } from '../../src/lib/site';
+import Link from 'next/link';
+import { listDocs } from '../../src/lib/docs';
+import { IS_PUBLIC, REPO_URL } from '../../src/lib/site';
 
 export const metadata = {
   title: 'Docs · DEVdots',
   description:
-    'DEVdots documentation, kept in the repository. This page links to the doc files on GitLab instead of copying them.',
+    'DEVdots documentation, rendered on the site from the docs files in the GitLab repository.',
   robots: IS_PUBLIC ? { index: true, follow: true } : { index: false, follow: false },
 };
 
-// Documentation lives in the repo at docs/*.md and is edited there only.
-// This page reads the directory at build time for the list and titles, then
-// links every entry to the file on GitLab. Doc content is never copied into
-// the site, so updating a doc never requires touching this page.
-function readDocs() {
-  const docsDir = path.join(process.cwd(), '..', 'docs');
-  try {
-    return fs
-      .readdirSync(docsDir)
-      .filter((f) => f.endsWith('.md'))
-      .sort()
-      .map((file) => {
-        const raw = fs.readFileSync(path.join(docsDir, file), 'utf8');
-        const heading = raw.split('\n').find((l) => l.startsWith('# '));
-        const title = heading ? heading.replace(/^#\s+/, '').trim() : file;
-        return { file, title, url: `${DOCS_BASE_URL}/${file}` };
-      });
-  } catch {
-    return null;
-  }
-}
-
-export default function DocsPage() {
-  const docs = readDocs();
+// The index is generated from the repo docs/ directory (fetched from GitLab
+// through the repository API at build time, local tree as fallback). Doc
+// content lives only in the repo; this page lists it and each entry opens
+// the rendered page at /docs/<file>.
+export default async function DocsPage() {
+  const docs = await listDocs();
   return (
     <div className="container">
       <section>
         <div className="section-title">/DOCS</div>
         <p>
-          Documentation lives in the repository itself, under <code>docs/</code> on the{' '}
-          <code>dev</code> branch. Every page below opens the actual file on GitLab, so there is
-          exactly one source of truth: edit the doc in the repo and this list follows
-          automatically.
+          Documentation lives in the repository itself, under <code>docs/</code>. The pages
+          below are rendered here straight from those files: edit the doc in the repo, and the
+          site shows the change on the next build. Every page also links to its source file on
+          GitLab.
         </p>
         <p>
-          <a href={`${REPO_URL}/-/tree/devdotsweb/docs`}>Browse all docs on GitLab</a>
+          <a href={`${REPO_URL}/-/tree/devdotsweb/docs`}>Browse the docs folder on GitLab</a>
         </p>
       </section>
       <section>
         <div className="section-title">/ALL_PAGES</div>
         {docs === null ? (
           <p>
-            The docs directory could not be read while building this page. All files are still
-            available on{' '}
-            <a href={`${REPO_URL}/-/tree/devdotsweb/docs`}>GitLab</a>.
+            The docs list could not be loaded while building this page. All files are still
+            available on <a href={`${REPO_URL}/-/tree/devdotsweb/docs`}>GitLab</a>.
           </p>
         ) : (
           <ul className="docs-list">
-            {docs.map((d) => (
-              <li key={d.file}>
-                <a href={d.url}>{d.title}</a>
-                <span className="hint">{d.file}</span>
+            {docs.map((slug) => (
+              <li key={slug}>
+                <Link href={`/docs/${slug}`}>{slug.replace(/-/g, ' ')}</Link>
+                <a
+                  className="hint"
+                  href={`${REPO_URL}/-/blob/devdotsweb/docs/${slug}.md`}
+                >
+                  {slug}.md
+                </a>
               </li>
             ))}
           </ul>

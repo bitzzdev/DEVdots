@@ -8,9 +8,11 @@ The website lives in `website/` on the `devdotsweb` branch. It is a Next.js
 
 - `/` home with features and links.
 - `/themes` the 9 seeded themes and their wallpapers.
-- `/docs` a build-time generated index of every `docs/*.md` file, each linking
-  to the file on GitLab. The site never copies doc content: docs are edited in
-  the repo only, and the page list follows the directory automatically.
+- `/docs` docs rendered on the site: the index lists every `docs/*.md` file and
+  each one opens at `/docs/<name>` with the markdown rendered from the repo
+  file. Content is fetched at build time from the GitLab repository API using
+  `GITLAB_PAT`; without a token the local `docs/` tree is used (local dev).
+  Docs are edited in the repo only; the site shows changes on the next build.
 - `/terms` plain-language terms for the project (the binding text is the repo
   LICENSE file, DEVdots Custom License: private use free, public sharing needs
   credit, commercial use needs permission and an agreed fee).
@@ -62,15 +64,22 @@ deployed. A broken dotfiles tree fails the website build.
 3. Set Framework Preset to Next.js (build command and output are detected).
 4. Add environment variable `NEXT_PUBLIC_ORG_NAME=DEV` if you want to override
    the org name without touching code.
-5. Deploy the `devdotsweb` branch. Production deploys track that branch.
+5. Add environment variable `GITLAB_PAT` (Production and Preview). It is a
+   GitLab personal access token with read access to the repo, used only at
+   build time to fetch `docs/*.md` from the repository API. It is never sent
+   to the browser. Optional `GITLAB_PROJECT` and `DOCS_REF` override the
+   defaults (`bitzzdev/devdots` and `devdotsweb`).
+6. Deploy the `devdotsweb` branch. Production deploys track that branch.
 
 ## Local development
 
 ```bash
 cd website
 npm install
-npm run dev      # http://localhost:3000
+npm run dev      # http://localhost:3000, docs come from the local ../docs
 npm run build    # runs tests/run-tests.sh, then next build
+# with a token, the build fetches docs from GitLab instead:
+GITLAB_PAT=glpat-... npm run build
 ```
 
 ## Keeping the site in sync with dev
