@@ -3,6 +3,15 @@
 ## [Unreleased]
 
 ### Added
+- Website on the `devdotsweb` branch (`website/`, Next.js 16): JetBrains Mono,
+  waybar-style navbar/menus/buttons, a `/desktop` full-screen simulation of the
+  actual dotfiles driven by the real keybinds, plus `/themes`, `/keybinds` and
+  `/install` pages. The org name is a variable (`NEXT_PUBLIC_ORG_NAME`, default
+  `DEV`). The site is private: noindex meta, `X-Robots-Tag` header and
+  `robots.txt` disallow. The Vercel build command runs
+  `tests/run-tests.sh` before `next build`, so building the website tests the
+  dotfiles CI. `scripts/sync-devdotsweb.sh` merges `dev` into `devdotsweb` so
+  the site always tracks the dotfiles.
 - Theme selector on `SUPER + SHIFT + T`: a two-level Rofi menu (themes, then that theme's wallpapers)
   backed by directories under `~/Pictures/Wallpapers/<theme>/`. The installer seeds the default
   `matugen` theme with three wallpapers. Custom wallpaper entries route to the existing picker.

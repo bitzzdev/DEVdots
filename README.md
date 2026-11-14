@@ -9,6 +9,7 @@
     <a href="docs/installation.md">Installation</a> •
     <a href="docs/keybindings.md">Keybindings</a> •
     <a href="docs/theming.md">Theming</a> •
+    <a href="docs/website.md">Website</a> •
     <a href="docs/performance.md">Performance</a> •
     <a href="docs/faq.md">FAQ</a>
   </p>
@@ -56,6 +57,14 @@ Built for **low-end hardware** without sacrificing usability. The full stack (Hy
 - **Safe theme switching:** Every matugen run creates a backup and restores the previous theme if generation fails.
 - **Wallpaper cache daemon:** inotify watches wallpaper directories and pre-generates palettes.
 - **Arch-only installer:** Automated setup for Arch Linux and Arch-based systems. Other distributions are not supported by the automated installer.
+
+## Website
+
+The [DEVdots website](docs/website.md) lives on the `devdotsweb` branch in
+`website/`. It matches the dotfiles visually (JetBrains Mono, waybar palette,
+rofi-style menus) and ships a full-screen desktop simulation at `/desktop`
+that you can drive with the real keybinds. Every Vercel build runs
+`tests/run-tests.sh` first, so a broken dotfiles tree cannot deploy.
 
 ## Quick Start
 

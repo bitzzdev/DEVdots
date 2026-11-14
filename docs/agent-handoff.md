@@ -11,6 +11,9 @@ before touching the tree.
 - Project ID: 88902409
 - Production branch: `matugenExtended` (default branch), fast-forwarded to the dev work
 - Pre-production branch: `dev`
+- Website branch: `devdotsweb` = `dev` plus `website/` (see `docs/website.md`).
+  Do not merge `devdotsweb` into `matugenExtended`; the production branch is
+  dotfiles-only.
 - `main`: untouched initial commit, unused for now.
 - Source baseline: `bitzzdev/bitzdots`, branch `matugenExtended` @
   `e17f088eebec15e4125734028040ad3c24786be6` (copied verbatim into this repo,
@@ -54,6 +57,10 @@ production. New work lands on `dev`; promote again only after checks pass.
 ## Verification status
 
 - `bash tests/run-tests.sh` passes locally (9/9 groups) at the promoted commit.
+- Website: `npm run build` in `website/` passes (Next.js 16.4.6, 6 static
+  routes) with the dotfiles suite as prebuild; `X-Robots-Tag: noindex,
+  nofollow`, `Referrer-Policy`, `/robots.txt` and meta robots verified with
+  `next start` + curl. Vercel cloud build not yet run (no project linked).
 - Installer was verified only in a sandboxed HOME with stubbed commands; no
   Docker or clean-machine verification exists in this environment.
 - CircleCI has NOT run against this tree. CircleCI cannot check out a private
@@ -77,6 +84,29 @@ git push origin dev:matugenExtended
 
 Do not force-push production. If `matugenExtended` ever moves ahead of `dev`,
 merge it back into `dev` first, then fast-forward again.
+
+## Website (`devdotsweb` branch)
+
+- The site lives in `website/` and ships on the `devdotsweb` branch, which
+  tracks `dev` plus the website. See `docs/website.md`.
+- Stack: Next.js 16.4.6, React 19.3.1, JetBrains Mono, no index anywhere
+  (noindex meta, `X-Robots-Tag` header, `robots.txt` disallow).
+- `/desktop` is a full-screen simulation of the actual dotfiles (waybar palette
+  from `waybar/style.css`, kitty terminal, rofi launcher, SUPER+SHIFT+T theme
+  picker, workspaces), driven by the real keybinds.
+- The org name is a variable: `ORG_NAME` in `website/src/lib/site.js`,
+  overridable with `NEXT_PUBLIC_ORG_NAME`. Currently `DEV`.
+- Every Vercel build runs `bash ../tests/run-tests.sh && next build`
+  (`website/vercel.json` buildCommand, `website/package.json` also has it as
+  `prebuild`), so the site cannot deploy with a broken dotfiles tree.
+- `scripts/sync-devdotsweb.sh` merges `dev` into `devdotsweb` and pushes; run
+  it after pushing `dev` so the site always tracks the dotfiles.
+- Deploys are intended to be Vercel builds of the `devdotsweb` branch with
+  Root Directory `website`. No Vercel project for `devdots` was found under the
+  `bitzzdev` account at build time; create it or point it at the branch, then
+  confirm the build command runs the dotfiles suite.
+- Wallpapers under `website/public/wallpapers/matugen/` are copies of the
+  placeholder leaves*.png seeds, not final art.
 
 ## Open items for the user
 

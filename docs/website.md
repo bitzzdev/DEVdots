@@ -1,0 +1,67 @@
+# DEVdots website
+
+The website lives in `website/` on the `devdotsweb` branch. It is a Next.js
+16 app styled to match the dotfiles: JetBrains Mono, the waybar palette from
+`waybar/style.css`, rofi-style menus, and a full-screen desktop simulation of
+the actual setup at `/desktop`.
+
+## What the site contains
+
+- `/` home with features and links.
+- `/desktop` dedicated full-screen desktop simulation: waybar, kitty
+  terminal, rofi launcher, theme selector, file manager, power menu, workspaces.
+  Drive it with the real keybinds: `SUPER+SPACE` launcher, `SUPER+SHIFT+T`
+  theme selector, `SUPER+T` terminal, `SUPER+E` files, `SUPER+F` fullscreen,
+  `SUPER+P` power, `SUPER+1` to `SUPER+0` workspaces, `ESC` closes overlays.
+- `/themes` the 9 seeded themes and their wallpapers.
+- `/keybinds` the full bind table transcribed from `hypr/keybinds.lua`.
+- `/install` Arch-only install instructions.
+
+The site is private: every response carries `X-Robots-Tag: noindex, nofollow`,
+`public/robots.txt` disallows everything, and page metadata sets robots to
+noindex.
+
+## Org name as a variable
+
+`website/src/lib/site.js` exports `ORG_NAME` (currently `DEV`). Change it there,
+or set `NEXT_PUBLIC_ORG_NAME` in Vercel, when the project moves under the
+DEVokay org or any future org. No other edits are needed.
+
+## Building the website tests the dotfiles
+
+`website/vercel.json` sets the build command to
+`bash ../tests/run-tests.sh && next build`, and `website/package.json` has the
+same suite as a `prebuild` hook. Every Vercel build therefore runs the full
+dotfiles test suite (bash syntax, Python syntax, JSON/TOML, theme selector
+fixtures, sandboxed install, rebrand and Arch-only guards) before the site is
+deployed. A broken dotfiles tree fails the website build.
+
+## Vercel setup
+
+1. Import the GitLab project `bitzzdev/devdots` on Vercel.
+2. Set Root Directory to `website`.
+3. Set Framework Preset to Next.js (build command and output are detected).
+4. Add environment variable `NEXT_PUBLIC_ORG_NAME=DEV` if you want to override
+   the org name without touching code.
+5. Deploy the `devdotsweb` branch. Production deploys track that branch.
+
+## Local development
+
+```bash
+cd website
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # runs tests/run-tests.sh, then next build
+```
+
+## Keeping the site in sync with dev
+
+After pushing `dev`, run:
+
+```bash
+bash scripts/sync-devdotsweb.sh
+```
+
+It merges the latest `dev` tip into `devdotsweb` and pushes, so the website
+always reflects the current dotfiles. Vercel then rebuilds and reruns the
+dotfiles suite.
