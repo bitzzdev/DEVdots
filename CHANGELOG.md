@@ -3,6 +3,38 @@
 ## [Unreleased]
 
 ### Added
+- Responsive design across every page: single-column grids, stacked tables and
+  full-width buttons on small screens; the layout holds from phones to wide
+  monitors.
+- Theme switching from the site navbar. A ThemeProvider context drives the
+  accent color on every page, and the navbar dropdown shows live swatches for
+  the selected theme.
+- Monokai is now the default theme on the web; matugen moved second in the
+  list. Deep links like `/desktop?theme=dracula` still work.
+- Section-based redesign of the site: terminal-style section headers
+  (`/WHAT_IS_IN_THE_REPO`, `/START_HERE` and friends), line-separated
+  sections, and terminal command blocks.
+- Public release flip: set `NEXT_PUBLIC_PUBLIC_MODE=true` in Vercel and the
+  site allows indexing (headers, `app/robots.ts` and metadata all flip).
+  Going public needs no other code change.
+- Desktop simulation device notice: narrow or touch-only screens get a clear
+  "desktop/laptop preferred" dialog with a preview-anyway option instead of a
+  broken keybind experience.
+- Nerd Font glyphs in the desktop sim waybar, matching `waybar/config.jsonc`
+  modules exactly, rendered with a self-hosted JetBrainsMono Nerd Font.
+
+### Changed
+- The site navbar no longer shows time, network, volume or battery modules.
+- `/desktop` now owns the whole viewport: the site navbar and footer hide on
+  that route, and the sim waybar height matches the real 26px waybar.
+- Simulated windows have no decorations, matching the real Hyprland look; a
+  thin top edge handles dragging.
+- Real wallpapers load through `next/image` sized to the viewport, so phones
+  and laptops each fetch a right-sized variant instead of the raw PNG.
+- Website vercel.json keeps only the build command; indexing headers moved to
+  `next.config.mjs` so they respond to `NEXT_PUBLIC_PUBLIC_MODE`.
+
+### Added (earlier in Unreleased)
 - Website on the `devdotsweb` branch (`website/`, Next.js 16): JetBrains Mono,
   waybar-style navbar/menus/buttons, a `/desktop` full-screen simulation of the
   actual dotfiles driven by the real keybinds, plus `/themes`, `/keybinds` and

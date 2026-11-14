@@ -1,10 +1,26 @@
 'use client';
 
+import Image from 'next/image';
+import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { THEMES, getTheme, DEFAULT_THEME } from '../lib/themes';
 import { ORG_NAME } from '../lib/site';
 
 const WORKSPACES = 10;
+
+// Nerd Font glyphs, mirroring waybar/config.jsonc format-icons exactly.
+const GLYPH = {
+  cpu: '\uF2DB',
+  mem: '\uEFC5',
+  vol: '\uF028',
+  muted: '\uF6A9',
+  ethernet: '\uDB80\uDE00',
+  bluetooth: '\uDB80\uDCB2',
+  power: '\uDB81\uDC25',
+  notification: '\uF040',
+  brightness: '\uE3D2',
+  media: '\uF001',
+};
 
 const LAUNCHER_APPS = [
   { name: 'Terminal', hint: 'kitty', run: 'terminal' },
@@ -32,12 +48,21 @@ export default function DesktopSim() {
   const [pos, setPos] = useState({ x: '5%', y: '16%' });
   const [stats, setStats] = useState({ cpu: 12, mem: 34, vol: 60 });
   const [launcherQuery, setLauncherQuery] = useState('');
+  const [deviceNotice, setDeviceNotice] = useState(false);
   const termRef = useRef(null);
   const dragRef = useRef(null);
   const theme = getTheme(themeName);
 
   const say = useCallback((text, kind) => {
     setToast({ text, kind: kind || 'info' });
+  }, []);
+
+  // Desktop/laptop is the intended experience (keybinds need a keyboard and
+  // a Super key). Small or touch-only screens can still preview on demand.
+  useEffect(() => {
+    const smallScreen = window.matchMedia('(max-width: 900px)').matches;
+    const touchOnly = window.matchMedia('(pointer: coarse)').matches;
+    if (smallScreen || touchOnly) setDeviceNotice(true);
   }, []);
 
   useEffect(() => {
@@ -133,7 +158,8 @@ export default function DesktopSim() {
     return () => window.removeEventListener('keydown', onKey);
   }, [closeOverlays, say, toggleFullscreen]);
 
-  // Drag the terminal window by its title bar.
+  // Drag the window by its top edge. Hyprland runs decoration disabled, so the
+  // window has no title bar: the drag strip stands in for SUPER+drag.
   const onBarPointerDown = (e) => {
     const frame = document.getElementById('desktop-frame');
     const rect = frame.getBoundingClientRect();
@@ -270,64 +296,93 @@ export default function DesktopSim() {
 
   const wallpaper = theme.wallpapers[wallIdx];
   const wallpaperStyle = theme.real
-    ? { backgroundImage: `url(/wallpapers/matugen/${wallpaper})` }
+    ? null
     : {
         backgroundImage: `linear-gradient(135deg, ${theme.swatches[0]}33, ${theme.swatches[1]}22 50%, var(--background))`,
       };
 
   return (
     <div className="desktop" id="desktop-frame">
-      <div className="wallpaper" style={wallpaperStyle} />
+      {/* Wallpaper. Real wallpapers go through next/image so the browser
+          fetches a variant sized to the viewport instead of the raw PNG. */}
+      {theme.real ? (
+        <Image
+          className="wallpaper"
+          src={`/wallpapers/matugen/${wallpaper}`}
+          alt=""
+          fill
+          priority
+          quality={55}
+          sizes="100vw"
+          style={{ objectFit: 'cover' }}
+        />
+      ) : (
+        <div className="wallpaper" style={wallpaperStyle} />
+      )}
 
-      {/* waybar, mirroring waybar/config.jsonc modules */}
-      <div className="waybar" style={{ position: 'absolute', left: 0, right: 0, top: 0 }}>
+      {/* waybar, mirroring waybar/config.jsonc: left, center, right modules */}
+      <div className="waybar-sim" style={{ position: 'absolute', left: 0, right: 0, top: 0 }}>
         <div className="modules">
-          <span className="mod" style={{ letterSpacing: '2px' }}>
+          <span className="mod">
             {Array.from({ length: WORKSPACES }, (_, i) => i + 1)
               .map((n) => (n === workspace ? String(n).padStart(2, '0') : '  '))
               .join(' ')}
           </span>
-          <span className="mod">=^.^=</span>
-          <span className="mod">paused</span>
+          <span className="mod nf">=^.^=</span>
+          <span className="mod nf">{GLYPH.media} paused</span>
         </div>
         <div className="modules">
-          <span className="clock">{new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+          <span className="clock">
+            {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+          </span>
         </div>
         <div className="modules">
           <span className="mod">tray</span>
           <span className="mod">shelf</span>
           <span className="mod">rec</span>
-          <span className="mod">br 70%</span>
-          <span className="mod">cpu {stats.cpu}%</span>
-          <span className="mod">mem {stats.mem}%</span>
-          <span className="mod">bal</span>
-          <span className="mod">net</span>
-          <span className="mod">bt</span>
+          <span className="mod nf">{GLYPH.brightness} 70%</span>
           <button
             type="button"
-            className="mod"
+            className="mod nf"
             onClick={() => setOverlay('power')}
-            style={{ background: 'none', color: 'inherit', border: 'none', font: 'inherit' }}
+            style={{ background: 'none', color: 'inherit', border: 'none', font: 'inherit', cursor: 'pointer' }}
           >
-            &#9211;
+            {stats.vol === 0 ? GLYPH.muted : GLYPH.vol} {stats.vol}%
+          </button>
+          <span className="mod nf">{GLYPH.cpu} {stats.cpu}%</span>
+          <span className="mod nf">{GLYPH.mem} {stats.mem}%</span>
+          <span className="mod">balanced</span>
+          <button
+            type="button"
+            className="mod nf"
+            onClick={() => say('notification center: not simulated')}
+            style={{ background: 'none', color: 'inherit', border: 'none', font: 'inherit', cursor: 'pointer' }}
+          >
+            {GLYPH.notification}
+          </button>
+          <span className="mod nf">{GLYPH.ethernet}</span>
+          <span className="mod nf">{GLYPH.bluetooth}</span>
+          <button
+            type="button"
+            className="mod nf"
+            onClick={() => setOverlay('power')}
+            style={{ background: 'none', color: 'inherit', border: 'none', font: 'inherit', cursor: 'pointer' }}
+          >
+            {GLYPH.power}
           </button>
         </div>
       </div>
 
-      {/* terminal window */}
+      {/* kitty window, no decorations: thin drag edge instead of a title bar */}
       {terminalOpen && (
         <div className="win" style={{ left: pos.x, top: pos.y, width: 'min(640px, 80vw)', height: '52%' }}>
           <div
-            className="win-bar"
+            className="win-drag"
             onPointerDown={onBarPointerDown}
             onPointerMove={onBarPointerMove}
             onPointerUp={onBarPointerUp}
-          >
-            <span className="dot" />
-            <span className="dot" />
-            <span className="dot" />
-            <span>kitty · {ORG_NAME}dots</span>
-          </div>
+            aria-hidden="true"
+          />
           <div className="win-body" ref={termRef}>
             {lines.map((l, i) => (
               <div key={i} className={`line ${l.kind}`}>
@@ -442,6 +497,30 @@ export default function DesktopSim() {
       </div>
 
       {toast && <div className={'toast' + (toast.kind === 'error' ? ' error' : '')}>{toast.text}</div>}
+
+      {/* Small or touch-only screens: desktop is preferred, preview is allowed. */}
+      {deviceNotice && (
+        <div className="overlay" role="dialog" aria-label="device notice">
+          <div className="rofi device-notice">
+            <input readOnly value="desktop simulation" aria-label="device notice" />
+            <div className="device-notice-body">
+              <p>
+                This simulation runs real keybinds (SUPER+SPACE, SUPER+SHIFT+T and more), so a
+                desktop or laptop with a keyboard is the intended experience.
+              </p>
+              <p className="dim">You can still preview it here, but keybinds need a keyboard.</p>
+              <div className="device-notice-actions">
+                <button type="button" className="btn primary" onClick={() => setDeviceNotice(false)}>
+                  Preview anyway
+                </button>
+                <Link className="btn" href="/">
+                  Back home
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

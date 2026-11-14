@@ -1,6 +1,5 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ORG_NAME, SITE_NAME } from '../lib/site';
@@ -14,18 +13,11 @@ const LINKS = [
   { href: '/install', label: 'install' },
 ];
 
-function useClock() {
-  const [now, setNow] = useState(() => new Date());
-  useEffect(() => {
-    const id = setInterval(() => setNow(new Date()), 1000);
-    return () => clearInterval(id);
-  }, []);
-  return now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-}
-
+// Waybar-style site navbar. Hidden on /desktop so the simulation owns the
+// whole screen, exactly like the real Hyprland session has no site chrome.
 export default function WaybarNav() {
   const pathname = usePathname();
-  const clock = useClock();
+  if (pathname === '/desktop') return null;
   return (
     <nav className="waybar" aria-label="site">
       <div className="modules">
@@ -44,10 +36,6 @@ export default function WaybarNav() {
         ))}
       </div>
       <div className="modules">
-        <span className="clock">{clock}</span>
-        <span className="mod">net</span>
-        <span className="mod">vol 60%</span>
-        <span className="mod">bat 84%</span>
         <ThemeSwitcher />
       </div>
     </nav>

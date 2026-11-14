@@ -1,10 +1,10 @@
-import { SITE_NAME, REPO_URL, SUPPORTED_DISTRO, ORG_NAME } from '../../src/lib/site';
+import { SITE_NAME, REPO_URL, SUPPORTED_DISTRO, ORG_NAME, IS_PUBLIC } from '../../src/lib/site';
 
 export const metadata = {
   title: 'Install · DEVdots',
   description:
     'Install DEVdots on Arch Linux: clone, run ./install.sh, pick a theme with SUPER+SHIFT+T.',
-  robots: { index: false, follow: false },
+  robots: IS_PUBLIC ? { index: true, follow: true } : { index: false, follow: false },
 };
 
 export default function InstallPage() {

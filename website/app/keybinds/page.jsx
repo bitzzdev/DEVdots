@@ -1,10 +1,11 @@
 import { KEYBIND_GROUPS, SIM_KEYBINDS_NOTE } from '../../src/lib/keybinds';
+import { IS_PUBLIC } from '../../src/lib/site';
 
 export const metadata = {
   title: 'Keybinds · DEVdots',
   description:
     'The full Hyprland keybind table from hypr/keybinds.lua, mirrored on the DEVdots website.',
-  robots: { index: false, follow: false },
+  robots: IS_PUBLIC ? { index: true, follow: true } : { index: false, follow: false },
 };
 
 export default function KeybindsPage() {

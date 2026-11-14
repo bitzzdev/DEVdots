@@ -29,6 +29,8 @@ export function ThemeProvider({ children }) {
 
 export { THEMES };
 
+export default ThemeProvider;
+
 export function useTheme() {
   const ctx = useContext(ThemeContext);
   if (!ctx) {

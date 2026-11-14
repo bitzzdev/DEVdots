@@ -1,11 +1,12 @@
 import Link from 'next/link';
 import { THEMES } from '../../src/lib/themes';
+import { IS_PUBLIC } from '../../src/lib/site';
 
 export const metadata = {
   title: 'Themes · DEVdots',
   description:
     'The 9 themes the DEVdots installer seeds under ~/Pictures/Wallpapers, each with 3 wallpapers, applied by matugen through SUPER+SHIFT+T.',
-  robots: { index: false, follow: false },
+  robots: IS_PUBLIC ? { index: true, follow: true } : { index: false, follow: false },
 };
 
 export default function ThemesPage() {

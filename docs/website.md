@@ -17,9 +17,37 @@ the actual setup at `/desktop`.
 - `/keybinds` the full bind table transcribed from `hypr/keybinds.lua`.
 - `/install` Arch-only install instructions.
 
-The site is private: every response carries `X-Robots-Tag: noindex, nofollow`,
-`public/robots.txt` disallows everything, and page metadata sets robots to
-noindex.
+The site is private by default: every response carries
+`X-Robots-Tag: noindex, nofollow`, `app/robots.ts` disallows everything, and
+page metadata sets robots to noindex. The public release is a single
+environment variable away (see below); no mass edits are needed.
+
+## Public release flip
+
+The site reads `NEXT_PUBLIC_PUBLIC_MODE` from `website/src/lib/site.js`:
+
+- Unset or `false` (default): noindex headers, disallow-all robots, noindex
+  metadata. Referrer-Policy stays on in both modes.
+- `true`: the noindex header is dropped, `robots.ts` allows all crawlers, and
+  metadata allows indexing.
+
+Set it in Vercel Project Settings (or `.env` locally) when the project goes
+public. `Referrer-Policy: no-referrer` remains enabled in both modes by
+design.
+
+## Desktop simulation notes
+
+- Desktops and laptops are the intended experience because the keybinds need
+  a keyboard. On narrow or touch-only screens the sim shows a notice with a
+  "Preview anyway" option; it is never blocked.
+- The sim waybar mirrors `waybar/config.jsonc` (26px, same module sets) and
+  renders the same Nerd Font glyphs via a self-hosted JetBrainsMono Nerd Font
+  (`public/fonts/`, fetched from the nerd-fonts v3.2.1 release).
+- Windows have no decorations, matching the real Hyprland look; the thin top
+  edge is the drag handle.
+- Real wallpapers (the matugen seeds) are served through `next/image` with
+  `sizes="100vw"`, so browsers fetch a variant sized to the viewport instead
+  of the raw PNG. Placeholder themes use CSS gradients and fetch nothing.
 
 ## Org name as a variable
 

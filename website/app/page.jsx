@@ -71,20 +71,20 @@ export default function HomePage() {
         <div className="section-title">/START_HERE</div>
         <div className="grid">
           <div>
-            <h3><Link href="/install">> Install</Link></h3>
-            <p>Arch-only installer, theme seeding, CLI and doctor.</p>
+            <h3><Link href="/install">Install</Link></h3>
+            <p style={{ marginTop: '12px' }}>Arch-only installer, theme seeding, CLI and doctor.</p>
           </div>
           <div>
-            <h3><Link href="/themes">> Themes</Link></h3>
-            <p>The 9 seeded themes and their wallpapers.</p>
+            <h3><Link href="/themes">Themes</Link></h3>
+            <p style={{ marginTop: '12px' }}>The 9 seeded themes and their wallpapers.</p>
           </div>
           <div>
-            <h3><Link href="/keybinds">> Keybinds</Link></h3>
-            <p>Full bind table transcribed from hypr/keybinds.lua.</p>
+            <h3><Link href="/keybinds">Keybinds</Link></h3>
+            <p style={{ marginTop: '12px' }}>Full bind table transcribed from hypr/keybinds.lua.</p>
           </div>
           <div>
             <h3><a href={REPO_URL}>GitLab repo</a></h3>
-            <p>Source of truth: configs, scripts, tests, CI.</p>
+            <p style={{ marginTop: '12px' }}>Source of truth: configs, scripts, tests, CI.</p>
           </div>
         </div>
       </section>

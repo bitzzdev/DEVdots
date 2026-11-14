@@ -3,6 +3,7 @@ import './globals.css';
 import WaybarNav from '../src/components/WaybarNav';
 import SiteFooter from '../src/components/SiteFooter';
 import ThemeProvider from '../src/lib/theme-context';
+import { IS_PUBLIC } from '../src/lib/site';
 
 const jetbrains = JetBrains_Mono({
   subsets: ['latin'],
@@ -13,7 +14,7 @@ export const metadata = {
   title: 'DEVdots',
   description:
     'One repo for your whole Arch setup: dotfiles, installer, and the devdots CLI. Matugen M3 theming with SUPER+SHIFT+T theme selection.',
-  robots: { index: false, follow: false },
+  robots: IS_PUBLIC ? { index: true, follow: true } : { index: false, follow: false },
 };
 
 export default function RootLayout({ children }) {
