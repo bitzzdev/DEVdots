@@ -1,3 +1,14 @@
+## ⚠️ Repository Moved to XEHhq Organization
+
+This repository has been moved to the **XEHhq organization**.
+
+**New location:** https://github.com/XEHhq/DEVdots
+
+Please use the organization repository for all future work. This repository is kept for reference only.
+
+---
+
+
 <div align="center">
   <h1>DEVdots</h1>
   <p><strong>Lean Hyprland dotfiles • Automatic matugen M3 theming • Low-end optimized</strong></p>
